@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# fothergill.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio, blog and AI learning journey. Built with Next.js, TypeScript, Tailwind and MDX, and
+served as static files by GitHub Pages.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Before opening a pull request:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run lint && npm run typecheck && npm test
+npm run build && npm run e2e   # tests the built site in a real browser
 ```
+
+The first browser test run needs `npx playwright install chromium`.
+
+## Write a post
+
+Add `content/posts/my-post.mdx`. The file name becomes the address, `/blog/my-post/`.
+
+```mdx
+---
+title: "My post"
+date: "2027-01-15"
+summary: "One or two sentences, shown in lists and link previews."
+tags: [AI]
+phase: 1      # optional: lists the post under that phase on the Journey page
+draft: true   # optional: only shows up in `npm run dev`
+---
+
+Write in Markdown. Live demos work too:
+
+<NextWord start="You can" />
+```
+
+A wrong or missing field stops the build and names the file. Share images, the RSS feed and the
+sitemap update by themselves. To add a demo, register the component in `src/components/Mdx.tsx`.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| Journey phases | `src/content/journey.ts` |
+| Projects and skills | `src/content/` |
+| The tiny language model on the home page | `src/lib/language-model.ts` |
+| Colours and type | `src/app/globals.css` |
+
+Merging to `main` publishes the site.
