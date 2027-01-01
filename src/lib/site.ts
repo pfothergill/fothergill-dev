@@ -4,7 +4,7 @@ export const site = {
   title: 'Paul Fothergill | Software Engineer',
   description:
     'Software engineer with a biology background, learning how AI works by building it in public.',
-  email: 'fothergill39@gmail.com',
+  email: 'paul@fothergill.dev',
   github: 'https://github.com/pfothergill',
   linkedin: 'https://linkedin.com/in/pfothergill',
   repo: 'https://github.com/pfothergill/fothergill-dev',
