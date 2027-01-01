@@ -54,10 +54,12 @@ sitemap update by themselves. To add a demo, register the component in `src/comp
 
 Cloudflare builds and hosts two copies of the site, set up in `wrangler.jsonc`:
 
-| Copy | Address | Deploy command in Cloudflare |
-| --- | --- | --- |
-| Pilot | pilot.fothergill.dev | `npx wrangler deploy --env pilot` |
-| Live | fothergill.dev | `npx wrangler deploy` |
+| Copy | Branch | Address | Deploy command in Cloudflare |
+| --- | --- | --- | --- |
+| Pilot | `pilot` | pilot.fothergill.dev | `npx wrangler deploy --env pilot` |
+| Live | `main` | fothergill.dev | `npx wrangler deploy` |
+
+Push work to `pilot` to try it, then open a pull request to `main` to publish it.
 
 Both use the build command `npm run build`. The pilot is kept out of search engines by
 `public/_headers`.
