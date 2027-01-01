@@ -3,8 +3,10 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  /** Where the card goes: the live site or the code. */
+  /** The code. Clicking the card opens this, so the repository must be public. */
   url: string;
+  /** The running project, shown as a separate link on the card. */
+  liveUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -14,7 +16,8 @@ export const projects: Project[] = [
     description:
       'A weekly newsletter site for my fantasy football league. Each issue predicts every game, and league members sign in to pick against it and climb the season standings.',
     tags: ['JavaScript', 'HTML', 'CSS', 'Cloudflare Pages'],
-    url: 'https://dispatch.fothergill.dev',
+    url: 'https://github.com/pfothergill/dispatch-fothergill-dev',
+    liveUrl: 'https://dispatch.fothergill.dev',
   },
   {
     id: 'website',

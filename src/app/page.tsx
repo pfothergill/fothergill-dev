@@ -97,8 +97,17 @@ export default function Home() {
                   {project.title}
                 </a>
               </h3>
-              <p className="mt-2 mb-5 text-muted">{project.description}</p>
-              <p className="mt-auto border-t border-line pt-4 text-base">{project.tags.join(', ')}</p>
+              <p className="mt-2 text-muted">{project.description}</p>
+              {project.liveUrl && (
+                <p className="mt-3">
+                  {/* Sits above the stretched link, so it can be clicked on its own. */}
+                  <a href={project.liveUrl} className="link relative z-10">
+                    Visit the live site
+                  </a>
+                </p>
+              )}
+              <div className="grow pb-5" />
+              <p className=" border-t border-line pt-4 text-base">{project.tags.join(', ')}</p>
             </li>
           ))}
         </ul>
