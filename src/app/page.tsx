@@ -28,6 +28,7 @@ const contacts = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { label: 'GitHub', value: 'github.com/pfothergill', href: site.github },
   { label: 'LinkedIn', value: 'linkedin.com/in/p-fothergill', href: site.linkedin },
+  { label: 'Resume', value: 'Paul Fothergill’s resume (PDF)', href: site.resume },
 ];
 
 export default function Home() {
@@ -137,6 +138,11 @@ export default function Home() {
             <p>
               When I’m not writing code, I’m probably reading about it, tinkering with side projects,
               or thinking about how computational biology is going to reshape medicine.
+            </p>
+            <p>
+              <a href={site.resume} className="link">
+                See my resume (PDF)
+              </a>
             </p>
           </div>
         </div>

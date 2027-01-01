@@ -7,5 +7,6 @@ export const site = {
   email: 'paul@fothergill.dev',
   github: 'https://github.com/pfothergill',
   linkedin: 'https://www.linkedin.com/in/p-fothergill/',
+  resume: '/Paul-Fothergill-Resume.pdf',
   repo: 'https://github.com/pfothergill/fothergill-dev',
 };
