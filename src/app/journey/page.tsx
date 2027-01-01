@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { phaseColor, statusLabel } from '@/components/phase-style';
 import { phases } from '@/content/journey';
 import { pageMetadata } from '@/lib/metadata';
+import { site } from '@/lib/site';
 import { getPosts } from '@/lib/posts';
 
 export const metadata = pageMetadata({
@@ -91,7 +92,7 @@ export default function Journey() {
           RSS feed
         </a>{' '}
         or find me on{' '}
-        <a href="https://linkedin.com/in/pfothergill" className="link">
+        <a href={site.linkedin} className="link">
           LinkedIn
         </a>
         . If I get something wrong, please tell me.

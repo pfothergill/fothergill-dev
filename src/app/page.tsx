@@ -27,7 +27,7 @@ const skillGroups: { category: Skill['category']; title: string }[] = [
 const contacts = [
   { label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { label: 'GitHub', value: 'github.com/pfothergill', href: site.github },
-  { label: 'LinkedIn', value: 'linkedin.com/in/pfothergill', href: site.linkedin },
+  { label: 'LinkedIn', value: 'linkedin.com/in/p-fothergill', href: site.linkedin },
 ];
 
 export default function Home() {

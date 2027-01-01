@@ -6,6 +6,6 @@ export const site = {
     'Software engineer with a biology background, learning how AI works by building it in public.',
   email: 'paul@fothergill.dev',
   github: 'https://github.com/pfothergill',
-  linkedin: 'https://linkedin.com/in/pfothergill',
+  linkedin: 'https://www.linkedin.com/in/p-fothergill/',
   repo: 'https://github.com/pfothergill/fothergill-dev',
 };
