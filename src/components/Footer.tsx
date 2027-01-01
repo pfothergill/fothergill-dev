@@ -1,42 +1,32 @@
-import { Mail } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from './icons';
+import { site } from '@/lib/site';
+
+const links = [
+  { href: site.github, label: 'GitHub' },
+  { href: site.linkedin, label: 'LinkedIn' },
+  { href: `mailto:${site.email}`, label: 'Email' },
+  { href: '/feed.xml', label: 'RSS' },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-      <div className="container-max section-padding py-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-slate-500 dark:text-slate-500">
-            © {new Date().getFullYear()} Paul Fothergill. Built with React &amp; TypeScript.
-          </p>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/pfothergill"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
-            >
-              <GitHubIcon size={18} />
-            </a>
-            <a
-              href="https://linkedin.com/in/pfothergill"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
-            >
-              <LinkedInIcon size={18} />
-            </a>
-            <a
-              href="mailto:fothergill39@gmail.com"
-              aria-label="Email"
-              className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
-            >
-              <Mail size={18} />
-            </a>
-          </div>
-        </div>
+    <footer className="mt-24 border-t border-line">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-base text-muted">
+        <p>
+          © {new Date().getFullYear()} {site.name}. Built with Next.js, and{' '}
+          <a className="link" href={site.repo}>
+            the code is public
+          </a>
+          .
+        </p>
+        <ul className="flex flex-wrap gap-x-5">
+          {links.map(({ href, label }) => (
+            <li key={label}>
+              <a href={href} className="inline-block py-1 hover:text-ink">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

@@ -1,0 +1,36 @@
+---
+title: "Getting Started with Bioinformatics Using Python"
+date: "2023-10-22"
+summary: "Python has become the go-to language for bioinformatics. Here is how to set up your environment and start analyzing sequence data with BioPython and common pipelines."
+tags: [Python, Bioinformatics, Tutorial]
+---
+
+Python's combination of readable syntax, powerful libraries, and strong community adoption has made it the dominant language in bioinformatics. If you're a biologist who wants to analyze your own data, Python is the best place to start.
+
+## Setting Up Your Environment
+
+Use conda or mamba for environment management — it handles both Python packages and native bioinformatics tools in one place.
+
+```bash
+conda create -n bioinfo python=3.11
+conda activate bioinfo
+conda install -c bioconda biopython samtools
+```
+
+## Parsing FASTA with BioPython
+
+```python
+from Bio import SeqIO
+from Bio.SeqUtils import gc_fraction
+
+for record in SeqIO.parse("sequences.fasta", "fasta"):
+    print(f"{record.id}: {len(record.seq)} bp")
+    print(f"GC content: {gc_fraction(record.seq):.1%}")
+```
+
+## Where to Go Next
+
+- Rosalind — bioinformatics problem sets in the style of Project Euler
+- Bioconductor — the R ecosystem (worth knowing even as a Python user)
+- Galaxy Project — web-based workflows for those not yet comfortable on the command line
+- arXiv / bioRxiv — keep up with new tools and methods

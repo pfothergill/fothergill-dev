@@ -1,0 +1,31 @@
+---
+title: "Git for Scientists: Version Control for Research Code"
+date: "2023-12-05"
+summary: "Version control isn't just for software developers. If you write analysis scripts for research, Git can save you from the nightmare of lost work and unreproducible results."
+tags: [Git, Science, Tutorial]
+---
+
+How many times have you saved a script as analysis\_v2\_FINAL\_revised.py? If you've been there, Git is the tool that will finally end that habit — and make your research more reproducible in the process.
+
+## The Core Mental Model
+
+Git takes snapshots of your project at points in time (commits). Every commit is a complete, restorable state. You can always go back. You can experiment on branches without risking your working code. You can collaborate without emailing files back and forth.
+
+## The Three Commands You Need Today
+
+```bash
+# Stage your changes
+git add analysis.py
+
+# Take a snapshot with a message
+git commit -m "Add normalization step to preprocessing pipeline"
+
+# See the history
+git log --oneline
+```
+
+## For Reproducible Research
+
+Tag the exact commit that produced your publication's figures. Anyone who clones your repository and checks out that tag will get identical results. That's reproducibility in a single command.
+
+> Your future self — six months from now trying to reproduce a figure — will thank you.

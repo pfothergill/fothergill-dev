@@ -1,20 +1,25 @@
+'use client';
+
 import { Moon, Sun } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
 
 export default function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  function toggle() {
+    const dark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      // Private browsing can block storage. The switch still works for this visit.
+    }
+  }
 
   return (
     <button
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      className="relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
+      onClick={toggle}
+      aria-label="Switch between light and dark"
+      className="grid size-10 place-items-center rounded text-muted hover:text-ink"
     >
-      {theme === 'dark' ? (
-        <Sun size={20} className="transition-transform duration-300 rotate-0 scale-100" />
-      ) : (
-        <Moon size={20} className="transition-transform duration-300 rotate-0 scale-100" />
-      )}
+      <Moon size={19} className="dark:hidden" aria-hidden />
+      <Sun size={19} className="hidden dark:block" aria-hidden />
     </button>
   );
 }

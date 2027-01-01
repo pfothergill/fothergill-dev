@@ -1,0 +1,32 @@
+---
+title: "Automating Daily Workflows with Python"
+date: "2024-02-14"
+summary: "Small Python scripts can save hours every week. Here are practical automation patterns I use regularly to eliminate repetitive tasks and reclaim my time."
+tags: [Python, Automation, Productivity]
+---
+
+One of the most satisfying things about knowing how to code is turning repetitive tasks into zero-effort automation. Python's standard library alone gives you everything you need for most day-to-day automation.
+
+## File Organization
+
+The pathlib module makes file system operations a joy. A few lines can sort downloads folders, rename batches of files, or watch a directory and react to new files automatically.
+
+```python
+from pathlib import Path
+import shutil
+
+downloads = Path.home() / "Downloads"
+for f in downloads.iterdir():
+    if f.suffix in ('.pdf', '.docx'):
+        dest = Path.home() / "Documents" / f.name
+        shutil.move(str(f), str(dest))
+        print(f"Moved {f.name}")
+```
+
+## Scheduled Reports
+
+Combining schedule with smtplib (or a service like SendGrid) lets you build automated email digests. I use this to get a daily summary of metrics I care about, delivered to my inbox every morning.
+
+## The Rule of Three
+
+My heuristic: if I do something manually three times, I write a script for it. The upfront investment is almost always worth it, and you end up with reusable tools that compound in value over time.
