@@ -31,9 +31,6 @@ const contacts = [
 ];
 
 export default function Home() {
-  const featured = projects.filter(project => project.featured);
-  const others = projects.filter(project => !project.featured);
-
   return (
     <div className="wrap space-y-24 pt-12 sm:space-y-32 sm:pt-20">
       <section>
@@ -46,7 +43,7 @@ export default function Home() {
           <Link href="/journey/" className="link">
             sharing what I find
           </Link>
-          . Here is a very small language model to start with.
+          .
         </p>
         <div className="mt-10">
           <NextWord text={getTrainingText()} />
@@ -87,26 +84,20 @@ export default function Home() {
 
       <section id="projects">
         <h2 className="section-title">Projects</h2>
-        <div className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
-          {featured.map(project => (
-            <article key={project.id}>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map(project => (
+            <li
+              key={project.id}
+              className="relative flex flex-col rounded-xl border border-line bg-panel p-5 hover:border-ink sm:p-6"
+            >
               <h3 className="text-xl">
-                <a href={project.githubUrl} className="hover:underline">
+                {/* The link stretches over the whole card. */}
+                <a href={project.githubUrl} className="after:absolute after:inset-0 after:rounded-xl">
                   {project.title}
                 </a>
               </h3>
-              <p className="mt-2 text-muted">{project.description}</p>
-              <p className="mt-3 text-base">{project.tags.join(', ')}</p>
-            </article>
-          ))}
-        </div>
-        <ul className="mt-12 divide-y divide-line border-y border-line">
-          {others.map(project => (
-            <li key={project.id} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[14rem_1fr]">
-              <a href={project.githubUrl} className="font-bold hover:underline">
-                {project.title}
-              </a>
-              <p className="text-muted">{project.description}</p>
+              <p className="mt-2 mb-5 text-muted">{project.description}</p>
+              <p className="mt-auto border-t border-line pt-4 text-base">{project.tags.join(', ')}</p>
             </li>
           ))}
         </ul>

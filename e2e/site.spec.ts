@@ -34,6 +34,7 @@ test('pages have no accessibility errors or sideways scrolling, light and dark',
     await page.emulateMedia({ colorScheme });
     for (const path of ['/', '/journey/', '/blog/', '/blog/git-for-scientists/']) {
       await page.goto(path);
+      for (const summary of await page.locator('summary').all()) await summary.click();
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map(v => `${path} ${colorScheme} ${v.id}: ${v.nodes[0].html}`)).toEqual([]);
       const overflow = await page.evaluate(

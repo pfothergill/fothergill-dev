@@ -27,6 +27,10 @@ export default function NextWord({ text, start = 'You can' }: NextWordProps) {
   return (
     <div className="not-prose rounded-xl border border-line bg-panel">
       <div className="border-b border-line p-5 sm:p-7">
+        <p className="mb-5 text-muted">
+          This tiny AI learned to write from my blog posts. Help it finish the sentence, one word at a
+          time.
+        </p>
         <p
           className="flex min-h-24 flex-wrap content-start gap-x-1.5 gap-y-2 text-xl sm:text-2xl"
           aria-live="polite"
@@ -111,11 +115,24 @@ export default function NextWord({ text, start = 'You can' }: NextWordProps) {
         </div>
       </div>
 
-      <p className="border-t border-line px-5 py-4 text-base text-muted sm:px-7">
-        It counted which words follow which in {model.trainedOn.toLocaleString('en-US')} words and
-        punctuation marks from my blog posts, here in your browser. Large models learn far richer
-        patterns, but they also write one piece at a time.
-      </p>
+      <details className="border-t border-line text-base">
+        <summary className="cursor-pointer px-5 py-4 font-bold sm:px-7">How this works</summary>
+        <div className="max-w-[65ch] space-y-3 px-5 pb-5 text-muted sm:px-7">
+          <p>
+            It read {model.trainedOn.toLocaleString('en-US')} words and punctuation marks from my posts
+            and counted which ones follow which. The bars show how likely each next word is.
+          </p>
+          <p>
+            Temperature changes those odds. Turn it down and the likeliest words win more often. Turn it up
+            and unlikely words get a chance.
+          </p>
+          <p>
+            It often writes nonsense, because it has read so little and only looks at the last two words.
+            Tools like ChatGPT and Claude also write one piece at a time, but they learn from vastly more
+            text and take in far more of what came before.
+          </p>
+        </div>
+      </details>
     </div>
   );
 }
