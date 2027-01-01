@@ -92,7 +92,7 @@ export default function Home() {
             >
               <h3 className="text-xl">
                 {/* The link stretches over the whole card. */}
-                <a href={project.githubUrl} className="after:absolute after:inset-0 after:rounded-xl">
+                <a href={project.url} className="after:absolute after:inset-0 after:rounded-xl">
                   {project.title}
                 </a>
               </h3>
@@ -121,9 +121,18 @@ export default function Home() {
               research pipelines. What started as a necessity became a career.
             </p>
             <p>
-              Currently working at Principal Financial Group, I build reliable software that helps
-              real people. I’m particularly passionate about automation, data pipelines and developer
-              tooling, and anything else that makes other engineers’ lives easier.
+              At Principal Financial Group, I started on the front end of our 401(k) sites and grew into
+              full-stack work. I now work across the stack on our website for nonqualified retirement
+              plans.
+            </p>
+            <p>
+              I also taught myself Salesforce there and built reusable components that look just like
+              the built-in ones but read and write data through APIs. One of them lets other developers
+              mix input types and APIs in a single form section with very little code.
+            </p>
+            <p>
+              I’m particularly passionate about automation, data pipelines and developer tooling, and
+              anything else that makes other engineers’ lives easier.
             </p>
             <p>
               When I’m not writing code, I’m probably reading about it, tinkering with side projects,

@@ -3,17 +3,34 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  githubUrl: string;
+  /** Where the card goes: the live site or the code. */
+  url: string;
 }
 
 export const projects: Project[] = [
+  {
+    id: 'dispatch',
+    title: 'The Dudes and Dads Dispatch',
+    description:
+      'A weekly newsletter site for my fantasy football league. Each issue predicts every game, and league members sign in to pick against it and climb the season standings.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'Cloudflare Pages'],
+    url: 'https://dispatch.fothergill.dev',
+  },
+  {
+    id: 'website',
+    title: 'This website',
+    description:
+      'A fast static site with a small language model that runs in your browser, posts written in MDX, and automated accessibility tests on desktop and phone layouts.',
+    tags: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Cloudflare Workers'],
+    url: 'https://github.com/pfothergill/fothergill-dev',
+  },
   {
     id: 'mcclintock',
     title: 'McClintock Pipeline',
     description:
       'A meta-pipeline that identifies transposable element (TE) insertions using next-generation sequencing data. Integrates multiple TE detection tools for comprehensive, reproducible genomic analysis.',
     tags: ['Shell', 'Python', 'Bioinformatics', 'Genomics', 'Linux'],
-    githubUrl: 'https://github.com/pfothergill/mcclintock',
+    url: 'https://github.com/pfothergill/mcclintock',
   },
   {
     id: 'mcclintock-figure',
@@ -21,7 +38,7 @@ export const projects: Project[] = [
     description:
       'Programmatic recreation of Figure 5 from the McClintock publication using pipeline output data. Demonstrates data visualization techniques for genomic transposable element analysis results.',
     tags: ['JavaScript', 'Data Visualization', 'Bioinformatics', 'Research'],
-    githubUrl: 'https://github.com/pfothergill/McClintock-Pipeline-Figure-5-Recreation',
+    url: 'https://github.com/pfothergill/McClintock-Pipeline-Figure-5-Recreation',
   },
   {
     id: 'ciphers-and-codes',
@@ -29,15 +46,7 @@ export const projects: Project[] = [
     description:
       'An exploration of classic cipher techniques — Caesar, Vigenère, ROT13, and more — all implemented from scratch in Python 3. Great for learning cryptographic fundamentals.',
     tags: ['Python', 'Cryptography', 'Algorithms'],
-    githubUrl: 'https://github.com/pfothergill/ciphers-and-codes-using-python',
-  },
-  {
-    id: 'cs50',
-    title: 'CS50 Problem Sets',
-    description:
-      "Solutions and projects from Harvard's CS50 Introduction to Computer Science. Covers memory management in C, Python scripting, SQL databases, and full-stack web development.",
-    tags: ['C', 'Python', 'SQL', 'Web Development'],
-    githubUrl: 'https://github.com/pfothergill/cs50',
+    url: 'https://github.com/pfothergill/ciphers-and-codes-using-python',
   },
   {
     id: 'git-workshop',
@@ -45,14 +54,6 @@ export const projects: Project[] = [
     description:
       'A hands-on educational resource developed for a University of Iowa workshop. Walks students through branching, merging, pull requests, and collaborative development workflows.',
     tags: ['Git', 'GitHub', 'Education', 'Documentation'],
-    githubUrl: 'https://github.com/pfothergill/git_workshop',
-  },
-  {
-    id: 'python-practice',
-    title: 'Python Practice',
-    description:
-      'A curated collection of Python 3 scripts and examples covering common programming patterns, data structures, algorithms, and real-world automation tasks.',
-    tags: ['Python', 'Algorithms', 'Automation'],
-    githubUrl: 'https://github.com/pfothergill/python_practice',
+    url: 'https://github.com/pfothergill/git_workshop',
   },
 ];
