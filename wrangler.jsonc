@@ -10,9 +10,7 @@
     // The pilot site: the same build on its own address. Deploy with `--env pilot`.
     "pilot": {
       "name": "fothergill-dev-pilot",
-      // pilot.fothergill.dev is added here once Cloudflare runs the domain's DNS.
-      // Until then the pilot is at fothergill-dev-pilot.pfothergill.workers.dev.
-      "workers_dev": true
+      "routes": [{ "pattern": "pilot.fothergill.dev", "custom_domain": true }]
     }
   }
 }
