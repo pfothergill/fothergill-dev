@@ -69,3 +69,12 @@ test('the chosen theme is remembered', async ({ page }) => {
   await page.goto('/blog/');
   await expect(page.locator('html')).toHaveClass(/dark/);
 });
+
+test('old links without a slash and missing pages behave', async ({ page, request }) => {
+  await page.goto('/blog/git-for-scientists');
+  await expect(page).toHaveURL(/\/blog\/git-for-scientists\/$/);
+
+  const missing = await request.get('/blog/no-such-post/');
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain('This page doesn’t exist');
+});

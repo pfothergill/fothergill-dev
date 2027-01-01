@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The live site. Its domain is added here when fothergill.dev moves over from
+  // GitHub Pages, because deploying with a domain changes that domain's DNS.
+  "name": "fothergill-dev",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "env": {
+    // The pilot site: the same build on its own address. Deploy with `--env pilot`.
+    "pilot": {
+      "name": "fothergill-dev-pilot",
+      "routes": [{ "pattern": "pilot.fothergill.dev", "custom_domain": true }]
+    }
+  }
+}

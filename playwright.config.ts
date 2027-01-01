@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Tests run against the built site in ./dist, the same files GitHub Pages serves.
+// Tests run against the built site in ./dist, served by Cloudflare's own local server.
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,

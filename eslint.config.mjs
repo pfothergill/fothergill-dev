@@ -9,5 +9,5 @@ export default defineConfig([
     // next/image needs a server to resize images, which a static export doesn't have.
     rules: { '@next/next/no-img-element': 'off' },
   },
-  globalIgnores(['.next/**', 'dist/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**']),
+  globalIgnores(['.wrangler/**', '.next/**', 'dist/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**']),
 ]);

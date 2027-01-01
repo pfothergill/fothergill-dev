@@ -5,7 +5,7 @@ import { getPosts } from '@/lib/posts';
 import { site } from '@/lib/site';
 
 // The image people see when a link is shared. Next's built-in opengraph-image
-// file has no .png ending once exported, and GitHub Pages needs one to send the
+// file has no .png ending once exported, and static hosts need one to send the
 // right file type, so the images are made here instead.
 export const dynamic = 'force-static';
 export const dynamicParams = false;

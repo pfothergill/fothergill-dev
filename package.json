@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "sirv dist --port 4173 --quiet",
+    "preview": "wrangler dev --port 4173",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
@@ -37,10 +37,10 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
-    "sirv-cli": "^3.0.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "playwright-core": "1.63.0"

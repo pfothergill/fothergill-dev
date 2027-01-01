@@ -1,7 +1,7 @@
 # fothergill.dev
 
 My portfolio, blog and AI learning journey. Built with Next.js, TypeScript, Tailwind and MDX, and
-served as static files by GitHub Pages.
+served by Cloudflare Workers as static files.
 
 ## Run it
 
@@ -50,4 +50,14 @@ sitemap update by themselves. To add a demo, register the component in `src/comp
 | The tiny language model on the home page | `src/lib/language-model.ts` |
 | Colours and type | `src/app/globals.css` |
 
-Merging to `main` publishes the site.
+## Pilot and live
+
+Cloudflare builds and hosts two copies of the site, set up in `wrangler.jsonc`:
+
+| Copy | Address | Deploy command in Cloudflare |
+| --- | --- | --- |
+| Pilot | pilot.fothergill.dev | `npx wrangler deploy --env pilot` |
+| Live | fothergill.dev | `npx wrangler deploy` |
+
+Both use the build command `npm run build`. The pilot is kept out of search engines by
+`public/_headers`.
